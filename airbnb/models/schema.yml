@@ -1,5 +1,6 @@
 models:
   - name: dim_listings_cleansed
+    description: Cleansed table which contains Airbnb listings.
     data_tests:
       - minimum_row_count:
           arguments:
@@ -28,21 +29,26 @@ models:
                           'Shared room',
                           'Hotel room']
       - name: minimum_nights
+        description: '{{ doc("dim_listing_cleansed__minimum_nights")}}'
         data_tests:
           - positive_values
 
   - name: dim_hosts_cleansed
+    description: The id of the host. This is the primary key.
     columns:
       - name: host_id
+        description: The id of the host. This is the primary key.
         data_type: integer
         data_tests:
           - unique
           - not_null
       - name: host_name
+        description: The name of the host
         data_type: string
         data_tests:
           - not_null
       - name: is_superhost
+        description: Defines whether the hosts is a superhost.
         data_type: string
         data_tests:
           - accepted_values:
